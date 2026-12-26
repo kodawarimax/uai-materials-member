@@ -535,7 +535,9 @@ def lesson_strings(data):
 
 
 ACTIVE = {f"materials/{n}{e}" for n in ("体験ワーク", "ワークブック", "おぼえるカード", "グループ活動", "講師用/進行ガイド")
-          for e in (".html", ".pdf")} | {"materials/講師用/活動データ.json"}
+          for e in (".html", ".pdf")} | {
+    "materials/講師用/活動データ.json", "materials/効果テスト.html", "materials/講師用/集計と採点.html",
+    "materials/講師用/紙のテスト.pdf", "materials/講師用/紙のテスト.html", "materials/講師用/測定データ.json"}
 
 
 def lesson_mark(base, data):
@@ -618,9 +620,10 @@ def check_outputs(base, path, data, rep):
             rep.warn(f"配布してよい資料か要確認（{rel}）")
         else:
             rep.error(f"構成にないファイルがあります（{rel}）")
-    active = base / "materials/講師用/活動データ.json"
-    if active.is_file() and load(active).get("_lesson") != lesson_mark(base, data):
-        rep.error("教材を直したあと、活動教材を作り直していません。active_kit.py build を実行してください")
+    for name, tool in (("活動データ", "active_kit.py"), ("測定データ", "measure_kit.py")):
+        source = base / f"materials/講師用/{name}.json"
+        if source.is_file() and load(source).get("_lesson") != lesson_mark(base, data):
+            rep.error(f"教材を直したあと、作り直していないものがあります。{tool} build を実行してください")
     for label, name in (("教材", path), ("制作メモ", base / MEMO_NAME)):
         if not name.is_file():
             continue
