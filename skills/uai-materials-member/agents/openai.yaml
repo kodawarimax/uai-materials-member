@@ -1,0 +1,6 @@
+interface:
+  display_name: "U-AI 教材作成（メンバー体験版）"
+  short_description: "質問に答えるだけで、教材の見本と受け渡し用ZIPを作ります"
+  default_prompt: "$uai-materials-member を使って、教材づくりを始めてください。"
+policy:
+  allow_implicit_invocation: true
